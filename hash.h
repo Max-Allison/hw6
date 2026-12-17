@@ -5,6 +5,8 @@
 #include <cmath>
 #include <random>
 #include <chrono>
+#include <string>
+#include <cstddef>
 
 typedef std::size_t HASH_INDEX_T;
 
@@ -20,6 +22,31 @@ struct MyStringHash {
     HASH_INDEX_T operator()(const std::string& k) const
     {
         // Add your code here
+        unisgned long long w[5] = {0};
+        int end = static_cast<int>(k.size());
+
+        for (int i = 4; i >= 0 && end > 0; --i) {
+          int start = end - 6;
+
+          if (start < 0) {
+            start = 0;
+          }
+
+          for (int j = start; j < end; ++j) {
+            w[i] = w[i] * 36 + letterDigitToNumber(k[i]);
+          }
+
+          end = start;
+        }
+
+        unisgned long long result = 0;
+
+        for (int i = 0; i < 5; ++i) {
+          result += static_cast<unisgned long long>(rValues[i]) * w[i]; 
+        }
+
+        return static_cast<HASH_INDEX_T>(result);
+
 
 
     }
@@ -28,7 +55,15 @@ struct MyStringHash {
     HASH_INDEX_T letterDigitToNumber(char letter) const
     {
         // Add code here or delete this helper function if you do not want it
+        if (letter >= 'A' && letter <= 'Z') {
+          letter = letter - 'A' + 'a';
+        }
 
+        if (letter >= 'a' && letter <= 'z') {
+          letter = letter - 'a';
+        }
+
+        return letter - '0' + 26;
     }
 
     // Code to generate the random R values
